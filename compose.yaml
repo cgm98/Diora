@@ -1,0 +1,12 @@
+services:
+  diora:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DB_PATH: /app/db/diora.db
+    volumes:
+      - ./db:/app/db
+    restart: unless-stopped
